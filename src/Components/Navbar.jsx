@@ -36,7 +36,7 @@ const Navbar = () => {
         </ul>
         <div className="hidden md:flex items-center space-x-2">
           <Button className="p-[22px]  rounded-[8px] text-white bg-[#23BE0A] font-semibold text-[18px]  ">Sign In</Button>
-          <Button className="p-[22px]  rounded-[8px] text-white bg-[#59c6d2] font-semibold text-[18px]  ">Sign In</Button>
+          <Button className="p-[22px]  rounded-[8px] text-white bg-[#59c6d2] font-semibold text-[18px]  ">Sign Up</Button>
         </div>
         {/* phone navigation icon  */}
         <button className="md:hidden" onClick={()=> setOpen(!open) }>{open ? <FaRegWindowClose className="  md:hidden text-red-600 p-[5px] text-4xl "/> :<FaBarsStaggered className="md:hidden text-3xl"/>}</button>
