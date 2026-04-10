@@ -1,5 +1,6 @@
 import React, { use } from "react";
 import { CiStar } from "react-icons/ci";
+import { Link } from "react-router-dom";
 const fetchBooks = fetch("./data/booksData.json").then((res) => res.json());
 const AllBooks = () => {
   const booksData = use(fetchBooks);
@@ -11,7 +12,7 @@ const AllBooks = () => {
       {/* books card */}
       <div className="mt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 w-fit mx-auto">
         {booksData?.map((item) => (
-         <div  key={item?.bookId} className="h-[330px] md:h-[440px] w-full max-w-[180px] md:max-w-[374px] p-2 md:p-6  rounded-2xl border container">
+         <Link to={`/book/${item?.bookId}`}  key={item?.bookId} className="h-[330px] md:h-[440px] w-full max-w-[180px] md:max-w-[374px] p-2 md:p-6  rounded-2xl border container">
             <div className="bg-[#F3F3F3] h-[150px] md:h-[200px] flex justify-center items-center rounded-2xl">
               {/* book image */}
               <img className="w-[100px] h-[100px] md:w-[150px] md:h-[150px] " src={item?.image} alt={item?.bookName} />
@@ -31,7 +32,7 @@ const AllBooks = () => {
                 <p className="font-medium text-[16px] text-[#131313] ">Fiction</p>
                 <p className="flex  items-center space-x-2 text-[16px] text-[#131313] "> <span>{item?.rating}</span> <CiStar className=" text-xl"/> </p>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </div>
