@@ -4,10 +4,12 @@ import { IoLocationOutline } from "react-icons/io5";
 import { BsPersonFillCheck } from "react-icons/bs";
 import { HiOutlineNewspaper } from "react-icons/hi";
 import { bookContext } from "../context/BookContex";
+import { useNavigate } from "react-router-dom";
 
 const ReadBooksSection = ({ readBooksData ,sortValue}) => {
     const {readBooks,setReadBooks} = useContext(bookContext)
     const [sortReadBooks,setSortReadBooks] = useState(readBooks)
+    const  navigate = useNavigate()
     const handelRemoveBook = async(book) =>{
         try {
             const  filterBookData = await readBooks?.filter(readbook=>readbook?.bookId !==book.bookId)
@@ -120,7 +122,7 @@ const ReadBooksSection = ({ readBooksData ,sortValue}) => {
                 Rating: {book?.rating}
               </span>
 
-              <button className="px-4 py-2 rounded-full text-white bg-[#23BE0A] text-sm md:text-base">
+              <button onClick={()=>navigate(`/book/${book?.bookId}`)} className="px-4 py-2 rounded-full text-white bg-[#23BE0A] text-sm md:text-base cursor-pointer">
                 View Details
               </button>
             </div>

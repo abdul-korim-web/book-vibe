@@ -12,7 +12,7 @@ const AllBooks = () => {
       {/* books card */}
       <div className="mt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 w-fit mx-auto">
         {booksData?.map((item) => (
-         <Link to={`/book/${item?.bookId}`}  key={item?.bookId} className="h-[330px] md:h-[440px] w-full max-w-[180px] md:max-w-[374px] p-2 md:p-6  rounded-2xl border container">
+         <Link to={`/book/${item?.bookId}`}  key={item?.bookId} className=" h-[330px] md:h-[440px] w-full max-w-[180px] md:max-w-[374px] p-2 md:p-6  rounded-2xl border container">
             <div className="bg-[#F3F3F3] h-[150px] md:h-[200px] flex justify-center items-center rounded-2xl">
               {/* book image */}
               <img className="w-[100px] h-[100px] md:w-[150px] md:h-[150px] " src={item?.image} alt={item?.bookName} />

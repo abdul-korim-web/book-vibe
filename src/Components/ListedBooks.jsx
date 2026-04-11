@@ -5,6 +5,7 @@ import "react-tabs/style/react-tabs.css";
 import ReadBooks from './ReadBooks';
 import { bookContext } from "../context/BookContex";
 import ReadBooksSection from "./ReadBooks";
+import Wishlist from "./Wishlist";
 
 const ListedBooks = () => {
   const [sortValue, setSortValue] = useState("");
@@ -12,13 +13,13 @@ const ListedBooks = () => {
   return (
     <div className="md:px-20">
       <div className="flex justify-center mt-10 ">
-        <Select className="w-[200px]" placeholder="sort">
+        <Select className="w-[200px] mb-10" placeholder="sort">
           <Select.Trigger>
             <Select.Value />
             <Select.Indicator />
           </Select.Trigger>
           <Select.Popover>
-            <ListBox>
+            <ListBox >
               <ListBox.Item
                 id="florida"
                 textValue="page"
@@ -46,11 +47,11 @@ const ListedBooks = () => {
             <Tab>Wishlist Books</Tab>
           </TabList>
 
-          <TabPanel>
+          <TabPanel >
             <ReadBooks readBooksData={readBooks} sortValue={sortValue}/>
           </TabPanel>
           <TabPanel>
-            wishList data 
+            <Wishlist sortValue={sortValue} wishBookData= {wishList}/>
           </TabPanel>
         </Tabs>
       </div>

@@ -16,7 +16,7 @@ const Navbar = () => {
     },
     {
       name: "Pages to Read",
-      path: "/",
+      path: "/pagerepote",
     },
   ];
   const [open, setOpen] = useState(false);
