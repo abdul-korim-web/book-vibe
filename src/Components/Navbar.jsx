@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Button } from "@heroui/react";
 import { FaBarsStaggered } from "react-icons/fa6";
 import { FaRegWindowClose } from "react-icons/fa";
@@ -20,11 +20,12 @@ const Navbar = () => {
     },
   ];
   const [open, setOpen] = useState(false);
+  const navigaie = useNavigate()
   return (
     <div>
       <nav className="flex justify-between mt-[20px] px-[30px] md:mt-[30px]  border-b-2 pb-2 md:pb-5">
         <div>
-          <h2 className="font-bold text-[28px] text-[#131313] ">Book Vibe</h2>
+          <h2 className="font-bold text-[28px] text-[#131313] cursor-pointer " onClick={()=>navigaie(`/`)}>Book Vibe</h2>
         </div>
 
         <ul className="hidden md:flex items-center space-x-[33px] ">
