@@ -3,7 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import { Button } from "@heroui/react";
 import { FaBarsStaggered } from "react-icons/fa6";
 import { FaRegWindowClose } from "react-icons/fa";
-
+import "../css/active.css"
 const Navbar = () => {
   const navItems = [
     {
@@ -12,7 +12,7 @@ const Navbar = () => {
     },
     {
       name: "Listed Books",
-      path: "/",
+      path: "/listedbooks",
     },
     {
       name: "Pages to Read",
@@ -30,7 +30,7 @@ const Navbar = () => {
         <ul className="hidden md:flex items-center space-x-[33px] ">
           {navItems?.map((item) => (
             <li key={item?.name}>
-              <a className=" text-[#131313] text-[18px]  ">{item?.name}</a>
+              <NavLink to={item?.path} className=" text-[#131313] text-[18px]  ">{item?.name}</NavLink>
             </li>
           ))}
         </ul>
@@ -48,7 +48,7 @@ const Navbar = () => {
         key={item?.name}
         className="cursor-pointer py-2 border-b border-gray-200 hover:text-[#23BE0A] transition duration-200"
       >
-        {item?.name}
+       <NavLink to={item?.path}>{item?.name}</NavLink>
       </li>
     ))}
   </ul>
